@@ -43,3 +43,7 @@ For switching profiles by window title on macOS, also allow **Screen Recording**
 - `shuttle.py`: the driver, settings server and tray icon
 - `ui.html`: the settings page
 - `default_config.json`: built-in profiles; your own settings live in `config.json` (not tracked)
+
+## Landing page
+`docs/` is the GitHub Pages site. Its device drawing is copied from the settings page:
+after changing the drawing in `ui.html`, run `node tools/build-landing-device.js`.
