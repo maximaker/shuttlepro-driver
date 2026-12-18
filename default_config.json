@@ -26,19 +26,19 @@
    "labels": {
     "1": "Undo",
     "2": "Redo",
-    "3": "Zoom out",
-    "4": "Zoom in",
-    "5": "Back 1 s",
+    "3": "Zoom \u2212",
+    "4": "Zoom +",
+    "5": "\u22121 s",
     "6": "Split",
-    "7": "Play / Pause",
+    "7": "Play",
     "8": "Delete",
-    "9": "Forward 1 s",
-    "10": "Shift (hold)",
+    "9": "+1 s",
+    "10": "Shift",
     "11": "Loop",
-    "12": "To start",
-    "13": "To end",
-    "14": "Find in transcript",
-    "15": "Shortcuts list"
+    "12": "Start",
+    "13": "End",
+    "14": "Find",
+    "15": "Keys"
    },
    "shift_button": "10",
    "buttons2": {
@@ -54,16 +54,16 @@
     "13": "e"
    },
    "labels2": {
-    "3": "Zoom out a lot",
-    "4": "Zoom in a lot",
-    "5": "Select back 0.1 s",
+    "3": "Zoom \u2212\u2212",
+    "4": "Zoom ++",
+    "5": "Select \u2212",
     "6": "Marker",
-    "7": "Note at cursor",
+    "7": "Note",
     "8": "Deselect",
-    "9": "Select forward 0.1 s",
+    "9": "Select +",
     "11": "Speed",
-    "12": "Zoom to selection",
-    "13": "Word editor"
+    "12": "Zoom sel",
+    "13": "Words"
    },
    "jog": {
     "left": "left",
@@ -114,19 +114,19 @@
    "labels": {
     "1": "Undo",
     "2": "Redo",
-    "3": "Zoom out",
-    "4": "Zoom in",
-    "5": "Back 5 s",
+    "3": "Zoom \u2212",
+    "4": "Zoom +",
+    "5": "\u22125 s",
     "6": "Split",
-    "7": "Play / Pause",
+    "7": "Play",
     "8": "Delete",
-    "9": "Forward 5 s",
-    "10": "Shift (hold)",
+    "9": "+5 s",
+    "10": "Shift",
     "11": "Restore",
-    "12": "To start",
-    "13": "To end",
+    "12": "Start",
+    "13": "End",
     "14": "Search",
-    "15": "Shortcuts list"
+    "15": "Keys"
    },
    "shift_button": "10",
    "buttons2": {
@@ -140,14 +140,14 @@
     "4": "ctrl+wheelup > ctrl+wheelup > ctrl+wheelup > ctrl+wheelup > ctrl+wheelup > ctrl+wheelup"
    },
    "labels2": {
-    "3": "Zoom out a lot",
-    "4": "Zoom in a lot",
-    "5": "Nudge back \u00d75",
-    "6": "Split 5 s chunk",
-    "7": "Replay last 5 s",
-    "8": "Mute region",
-    "9": "Nudge forward \u00d75",
-    "11": "Mute region"
+    "3": "Zoom \u2212\u2212",
+    "4": "Zoom ++",
+    "5": "Nudge \u22125",
+    "6": "Split 5 s",
+    "7": "Replay 5 s",
+    "8": "Mute",
+    "9": "Nudge +5",
+    "11": "Mute"
    },
    "jog": {
     "left": "left",
@@ -200,19 +200,19 @@
    "labels": {
     "1": "Undo",
     "2": "Redo",
-    "3": "Zoom out",
-    "4": "Zoom in",
-    "5": "Back 5 s",
+    "3": "Zoom \u2212",
+    "4": "Zoom +",
+    "5": "\u22125 s",
     "6": "Split",
-    "7": "Play / Pause",
+    "7": "Play",
     "8": "Delete",
-    "9": "Forward 5 s",
-    "10": "Shift (hold)",
+    "9": "+5 s",
+    "10": "Shift",
     "11": "Restore",
-    "12": "To start",
-    "13": "To end",
+    "12": "Start",
+    "13": "End",
     "14": "Search",
-    "15": "Shortcuts list"
+    "15": "Keys"
    },
    "shift_button": "10",
    "buttons2": {
@@ -226,14 +226,14 @@
     "4": "cmd+wheelup > cmd+wheelup > cmd+wheelup > cmd+wheelup > cmd+wheelup > cmd+wheelup"
    },
    "labels2": {
-    "3": "Zoom out a lot",
-    "4": "Zoom in a lot",
-    "5": "Nudge back \u00d75",
-    "6": "Split 5 s chunk",
-    "7": "Replay last 5 s",
-    "8": "Mute region",
-    "9": "Nudge forward \u00d75",
-    "11": "Mute region"
+    "3": "Zoom \u2212\u2212",
+    "4": "Zoom ++",
+    "5": "Nudge \u22125",
+    "6": "Split 5 s",
+    "7": "Replay 5 s",
+    "8": "Mute",
+    "9": "Nudge +5",
+    "11": "Mute"
    },
    "jog": {
     "left": "left",
@@ -292,12 +292,12 @@
     "7": "Marker",
     "8": "Split",
     "9": "Delete",
-    "10": "To start",
-    "11": "To end",
-    "12": "Play / Pause",
+    "10": "Start",
+    "11": "End",
+    "12": "Play",
     "13": "Save",
-    "14": "Zoom out",
-    "15": "Zoom in"
+    "14": "Zoom \u2212",
+    "15": "Zoom +"
    },
    "shift_button": "",
    "buttons2": {},
