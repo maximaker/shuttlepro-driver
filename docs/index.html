@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShuttlePRO driver · free, for Windows and macOS</title>
+<meta name="description" content="A small, free driver for the Contour ShuttlePRO V2 and ShuttleXpress. Buttons, jog wheel and shuttle ring become keyboard shortcuts, with profiles that switch by app.">
+<link rel="icon" href="icon.png">
+<style>
+:root{--bg:#f6f4f0;--ink:#1b1916;--mute:#6b665e;--line:#e2ddd4;--card:#fff;--accent:#e8702a;--code:#1b1916}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+header{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:650;text-decoration:none;color:inherit}
+.brand img{width:32px;height:32px}
+nav a{color:var(--mute);margin-left:22px;font-size:15px}
+nav a:hover{color:var(--ink)}
+.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center;padding:56px 0 72px}
+h1{font-size:clamp(38px,5.4vw,60px);line-height:1.04;letter-spacing:-.03em;margin:0 0 20px;font-weight:750}
+h1 span{font-weight:300}
+.lead{font-size:20px;color:var(--mute);max-width:34em;margin:0 0 30px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:12px;font-weight:600;font-size:16px;text-decoration:none;border:1px solid var(--line);color:var(--ink);background:var(--card)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn:hover{transform:translateY(-1px)}
+.btn{transition:transform .15s ease}
+.device{justify-self:center;width:min(320px,80vw);aspect-ratio:1;border-radius:38%;background:radial-gradient(circle at 50% 45%,#2a2622 0 30%,#3a3530 31% 46%,#1b1916 47% 100%);box-shadow:0 30px 60px -20px rgba(27,25,22,.45);position:relative}
+.device img{position:absolute;inset:30%;width:40%;height:40%;border-radius:50%}
+.small{font-size:14px;color:var(--mute);margin-top:16px}
+section{padding:64px 0;border-top:1px solid var(--line)}
+h2{font-size:32px;letter-spacing:-.02em;margin:0 0 8px;font-weight:700}
+.sub{color:var(--mute);margin:0 0 36px;max-width:40em}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.card h3{margin:0 0 6px;font-size:17px}
+.card p{margin:0;color:var(--mute);font-size:15px}
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+pre{margin:10px 0 0;background:var(--code);color:#f6f4f0;border-radius:12px;padding:16px 18px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace;position:relative}
+.copy{position:absolute;top:8px;right:8px;background:#3a3530;color:#f6f4f0;border:0;border-radius:8px;padding:5px 10px;font:600 12px system-ui;cursor:pointer}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;font-size:15px}
+th,td{text-align:left;padding:11px 16px;border-bottom:1px solid var(--line)}
+th{font-weight:600;color:var(--mute);font-size:13px;text-transform:uppercase;letter-spacing:.05em}
+tr:last-child td{border-bottom:0}
+footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--mute);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+footer a{color:inherit}
+@media (max-width:800px){.hero{grid-template-columns:1fr;padding-top:24px}.device{order:-1;width:200px}.grid,.steps{grid-template-columns:1fr}nav a:not(:last-child){display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="brand" href="./"><img src="icon.png" alt="">ShuttlePRO driver</a>
+  <nav><a href="#features">Features</a><a href="#install">Install</a><a href="https://github.com/maximaker/shuttlepro-driver">GitHub</a></nav>
+</header>
+
+<div class="hero">
+  <div>
+    <h1>Your ShuttlePRO, <span>back at work.</span></h1>
+    <p class="lead">A small, free driver for the Contour ShuttlePRO V2 and ShuttleXpress. Buttons, jog wheel and shuttle ring become keyboard shortcuts, and the right set turns on for the app in front.</p>
+    <div class="btns">
+      <a class="btn primary" href="#install">Install it</a>
+      <a class="btn" href="https://github.com/maximaker/shuttlepro-driver">View the code</a>
+    </div>
+    <p class="small">Windows and macOS · open source · settings in your browser, icon in the tray</p>
+  </div>
+  <div class="device" aria-hidden="true"><img src="icon.png" alt=""></div>
+</div>
+
+<section id="features">
+  <h2>What it does</h2>
+  <p class="sub">Everything runs on your computer. The settings page lives at localhost and nothing is sent anywhere.</p>
+  <div class="grid">
+    <div class="card"><h3>Switches by app</h3><p>Each profile names the windows it's for. Bring Riverside, Chrome or your editor to the front and its controls take over.</p></div>
+    <div class="card"><h3>A Shift button</h3><p>Hold one button to give every other button and the jog wheel a second set of commands.</p></div>
+    <div class="card"><h3>Macros</h3><p>One button can send several shortcuts in a row, with pauses in between.</p></div>
+    <div class="card"><h3>Two ring modes</h3><p>Repeat: the key repeats faster the further you turn. Speed: one press per notch, for players that speed up on J and L.</p></div>
+    <div class="card"><h3>Test mode</h3><p>See what each control would do, live, without sending a single key.</p></div>
+    <div class="card"><h3>Safe to tinker</h3><p>Undo and redo for every change, reset to defaults, export and import, and a printable cheat sheet.</p></div>
+  </div>
+</section>
+
+<section id="install">
+  <h2>Install</h2>
+  <p class="sub">One line installs it into a <code>shuttlepro</code> folder in your home folder, sets up what it needs and starts it. Run it again to update; your settings stay.</p>
+  <div class="steps">
+    <div class="card"><h3>Windows</h3><p>In PowerShell:</p>
+      <pre><code>irm https://raw.githubusercontent.com/maximaker/shuttlepro-driver/main/get.ps1 | iex</code><button class="copy" type="button">Copy</button></pre></div>
+    <div class="card"><h3>macOS</h3><p>In Terminal. macOS asks for Input Monitoring and Accessibility the first time.</p>
+      <pre><code>curl -fsSL https://raw.githubusercontent.com/maximaker/shuttlepro-driver/main/get.sh | bash</code><button class="copy" type="button">Copy</button></pre></div>
+  </div>
+  <p class="small">After that, <strong>More → Check for updates</strong> in the settings page keeps it current.</p>
+</section>
+
+<section>
+  <h2>Profiles it comes with</h2>
+  <p class="sub">Start from one of these, then change any control in the settings page.</p>
+  <table>
+    <tr><th>Profile</th><th>Turns on for</th><th>Good for</th></tr>
+    <tr><td>Riverside</td><td>windows with "riverside" in the title</td><td>Editing podcast and video recordings: split, nudge, zoom, mute regions</td></tr>
+    <tr><td>Cum e Studio</td><td>the Cum e pentru tine? Studio in Chrome</td><td>Cutting episodes on the timeline: split, loop, markers, word editor</td></tr>
+    <tr><td>General editing</td><td>your choice, from the tray menu</td><td>Video editors that use J, K and L: cut, paste, mark in and out, split, save</td></tr>
+  </table>
+</section>
+
+<footer>
+  <span>ShuttlePRO driver · not affiliated with Contour Design</span>
+  <a href="https://github.com/maximaker/shuttlepro-driver">github.com/maximaker/shuttlepro-driver</a>
+</footer>
+</div>
+<script src="copy.js"></script>
+</body>
+</html>
