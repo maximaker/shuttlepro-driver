@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>ShuttlePRO</title>
+<link rel="icon" href="/icon.png">
+<style>
+:root{--bg:#f5f4f1;--card:#fff;--ink:#1c1c1e;--mute:#74747a;--line:#e3e2de;--soft:#f0efeb;--acc:#e8622c;--acc-soft:#fdeee7;--dev:#1f1f21;--key:#ecebe7;--ok:#2fa84f;--warn:#b7791f;--warn-soft:#fdf3e1}
+@media (prefers-color-scheme:dark){:root{--bg:#141415;--card:#1d1d1f;--ink:#f2f2f3;--mute:#9b9ba1;--line:#2e2e31;--soft:#252528;--acc-soft:#3a2219;--dev:#0b0b0c;--key:#d9d8d4;--warn-soft:#33270f}}
+[hidden]{display:none!important}*{box-sizing:border-box}html,body{margin:0}body{font:14px/1.45 "Segoe UI",-apple-system,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+button,select,input{font:inherit;color:inherit}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;padding:10px 24px;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);flex-wrap:wrap}
+header img{width:28px;height:28px}h1{font-size:16px;margin:0;font-weight:650}
+.pill{display:inline-flex;align-items:center;gap:7px;padding:4px 10px;border-radius:99px;background:var(--soft);font-size:12.5px;color:var(--mute)}
+.pill i{width:7px;height:7px;border-radius:50%;background:#b5b5b5}.pill.on{color:var(--ink)}.pill.on i{background:var(--ok);box-shadow:0 0 0 3px color-mix(in srgb,var(--ok) 25%,transparent)}
+.pill.test{background:var(--warn-soft);color:var(--warn);font-weight:600}
+.grow{flex:1}
+.field{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute)}
+select,input[type=text],input[type=number]{padding:6px 10px;border:1px solid var(--line);border-radius:9px;background:var(--card)}
+select{padding-right:30px;appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--mute) 50%),linear-gradient(135deg,var(--mute) 50%,transparent 50%);background-position:calc(100% - 15px) 52%,calc(100% - 10px) 52%;background-size:5px 5px;background-repeat:no-repeat;cursor:pointer}
+.btn{padding:6px 12px;border:1px solid var(--line);border-radius:9px;background:var(--card);cursor:pointer;white-space:nowrap}.btn:hover{border-color:var(--mute)}.btn:disabled{opacity:.4;cursor:default}
+.btn.primary{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+.btn.ghost{border-color:transparent;background:transparent}.btn.ghost:hover{background:var(--soft)}
+.switch{position:relative;width:38px;height:22px;border-radius:99px;background:var(--line);border:0;cursor:pointer;transition:.15s;padding:0;flex:none}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.15s;box-shadow:0 1px 2px #0003}
+.switch[aria-checked=true]{background:var(--acc)}.switch[aria-checked=true]::after{left:19px}
+.menu{position:relative}.menu>div{display:none;position:absolute;right:0;top:calc(100% + 6px);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px;min-width:220px;box-shadow:0 12px 30px -10px #0004;z-index:9}
+.menu.open>div{display:block}.menu>div button{display:block;width:100%;text-align:left;border:0;background:none;padding:8px 10px;border-radius:7px;cursor:pointer}.menu>div button:hover{background:var(--soft)}
+.menu hr{border:0;border-top:1px solid var(--line);margin:5px 0}
+main{display:grid;grid-template-columns:360px 1fr;gap:26px;padding:24px;max-width:1200px;margin:auto;align-items:start}
+.left{position:sticky;top:76px}
+.device{background:linear-gradient(160deg,#2b2b2e,var(--dev));border-radius:165px 165px 135px 135px;padding:42px 20px 42px;width:330px;margin:auto;box-shadow:0 18px 40px -18px #0008,inset 0 1px 0 #ffffff14}
+.row{display:flex;justify-content:center;gap:7px;margin-bottom:9px}
+.k{width:57px;height:40px;border-radius:20px;background:var(--key);border:0;color:#2a2a2a;font-size:10.5px;font-weight:600;line-height:1.1;padding:2px 4px;cursor:pointer;transition:transform .08s,background .1s;overflow:hidden}
+.k small{display:block;font-size:9px;font-weight:500;opacity:.55}
+.k:hover{background:#fff}.k.sel{box-shadow:0 0 0 3px var(--acc)}.k.down{background:var(--acc);color:#fff;transform:scale(.93)}
+.k.shiftkey{background:#5b5b60;color:#fff}.k.shiftkey.down{background:var(--acc)}
+.mid{display:flex;align-items:center;justify-content:space-between;margin:12px 0}
+.ring{width:180px;height:180px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#4a4a4e,#333336);display:grid;place-items:center;position:relative;cursor:pointer}
+.ring.sel{box-shadow:0 0 0 3px var(--acc)}
+.ind{position:absolute;top:7px;left:50%;width:6px;height:18px;margin-left:-3px;background:var(--acc);border-radius:3px;transform-origin:3px 83px;transition:transform .1s}
+.jog{width:92px;height:92px;border-radius:50%;background:radial-gradient(circle at 50% 35%,#e4e3df,#b9b8b3);display:grid;place-items:center;cursor:pointer;position:relative}
+.jog.sel{box-shadow:0 0 0 3px var(--acc)}.jog .dimple{position:absolute;top:13px;width:12px;height:12px;border-radius:50%;background:#9b9a95}
+.jogwrap{transition:transform .08s}
+.caption{text-align:center;color:var(--mute);font-size:12.5px;margin:10px 0 0}
+.toast{height:30px;margin-top:10px;text-align:center}
+.toast span{display:inline-block;padding:5px 12px;border-radius:99px;background:var(--acc-soft);color:var(--acc);font-weight:600;font-size:12.5px;opacity:0;transition:opacity .25s}
+.toast span.show{opacity:1}
+.tabs{display:flex;gap:4px;padding:4px;background:var(--soft);border-radius:11px;margin-bottom:16px;width:max-content}
+.tabs button{border:0;background:none;padding:7px 14px;border-radius:8px;cursor:pointer;color:var(--mute);font-weight:550}
+.tabs button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 2px #0002}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:16px}
+.card h2{font-size:12.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin:0;padding:13px 18px 7px;font-weight:600}
+.item{display:grid;grid-template-columns:30px 1fr minmax(200px,auto) 30px;gap:10px;align-items:center;padding:7px 12px 7px 18px;border-top:1px solid var(--line)}
+.item.sel{background:var(--acc-soft)}
+.num{width:26px;height:26px;border-radius:8px;background:var(--soft);display:grid;place-items:center;font-size:12px;font-weight:600;color:var(--mute)}
+.item.sel .num{background:var(--acc);color:#fff}
+.name{border:0;background:transparent;padding:5px 6px;border-radius:6px;font-weight:550;width:100%}
+input.name:hover,input.name:focus{background:var(--soft);outline:none}
+.cap{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;align-items:center;min-height:32px;padding:4px 8px;border:1px dashed transparent;border-radius:9px;cursor:pointer;background:transparent;width:100%}
+.cap:hover{border-color:var(--line)}.cap.listen{border-color:var(--acc);background:var(--acc-soft)}
+kbd{font:600 12px ui-monospace,"Cascadia Mono",Menlo,monospace;padding:3px 7px;border-radius:6px;background:var(--soft);border:1px solid var(--line);border-bottom-width:2px}
+.sep{color:var(--mute);font-size:12px;margin:0 2px}.wait{font-size:11.5px;color:var(--mute);font-style:italic}
+.cap .hint{color:var(--acc);font-size:12.5px;font-weight:600}.cap .none{color:var(--mute)}
+.more{width:28px;height:28px;border-radius:7px;border:0;background:none;cursor:pointer;color:var(--mute);font-size:16px}.more:hover{background:var(--soft)}
+.opts{display:grid;grid-template-columns:150px 1fr;gap:10px 14px;align-items:center;padding:12px 18px 16px;border-top:1px solid var(--line)}
+.opts label{font-weight:550}.opts input[type=range]{accent-color:var(--acc);width:100%}
+.opts .inline{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:13px}
+.bar{position:sticky;bottom:0;display:flex;align-items:center;gap:10px;padding:12px 0;background:linear-gradient(transparent,var(--bg) 35%)}.saved{color:var(--mute);font-size:13px}
+.tips{font-size:12.5px;color:var(--mute);margin:-6px 0 16px 4px}
+.win{font-size:12px;color:var(--mute);margin-top:6px}
+dialog{border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);padding:22px;width:380px}
+dialog::backdrop{background:#0006}dialog p{color:var(--mute);margin:6px 0 14px}
+dialog input[type=text]{width:100%;margin:6px 0 16px}
+.dlgbar{display:flex;gap:8px;justify-content:flex-end}
+.banner{display:none;margin:0 0 16px;padding:10px 14px;border-radius:10px;background:var(--warn-soft);color:var(--warn);font-weight:550}
+.banner.show{display:block}
+@media (max-width:920px){main{grid-template-columns:1fr}.left{position:static}}
+</style></head><body>
+<header>
+ <img src="/icon.png" alt="">
+ <h1>ShuttlePRO</h1>
+ <span class="pill" id="status"><i></i>Looking for device…</span>
+ <span class="pill test" id="testpill" hidden>Test mode</span>
+ <span class="grow"></span>
+ <span class="field" title="Off = test mode: see what each control does without sending keys">Live <button class="switch" id="live" role="switch" aria-checked="true" aria-label="Send keys"></button></span>
+ <span class="field">Profile <select id="profile" aria-label="Profile"></select></span>
+ <button class="btn ghost" id="undo" title="Undo change (Ctrl+Z)" disabled>↶</button>
+ <button class="btn ghost" id="redo" title="Redo change (Ctrl+Y)" disabled>↷</button>
+ <div class="menu" id="menu"><button class="btn" id="menubtn">More ▾</button><div>
+  <button data-a="dup">Duplicate profile…</button><button data-a="rename">Rename profile…</button><button data-a="del">Delete profile…</button><button data-a="reset">Reset profile to defaults</button>
+  <hr><button data-a="print">Print cheat sheet</button><button data-a="export">Export profiles…</button><button data-a="import">Import profiles…</button>
+  <hr><button data-a="update">Check for updates</button><button data-a="quit">Quit ShuttlePRO</button></div></div>
+</header>
+<main>
+ <section class="left">
+  <div class="device" id="device"></div>
+  <div class="toast"><span id="toast"></span></div>
+  <p class="caption">Press any control on your ShuttlePRO to jump to its setting.</p>
+ </section>
+ <section>
+  <div class="banner" id="banner"></div>
+  <div class="card"><h2>This profile</h2>
+   <div class="opts">
+    <label for="match">Use automatically when the window title contains</label>
+    <div><input type="text" id="match" placeholder="e.g. riverside, audition" style="width:100%"><div class="win">Window in front now: <span id="winnow">—</span></div></div>
+    <label>Switch profile by app</label><div class="inline"><button class="switch" id="auto" role="switch" aria-label="Switch profile by app"></button><span>Changes profile when you switch windows</span></div>
+    <label for="shiftsel">Shift button</label>
+    <div class="inline"><select id="shiftsel"></select><span>Hold it to use the second layer of commands</span></div>
+   </div></div>
+  <div class="tabs" id="tabs"><button data-l="" class="on">Normal</button><button data-l="2">While Shift is held</button></div>
+  <p class="tips">Click a key field, then press a shortcut. Use <b>⋯</b> to add more steps (a macro) or a pause. Esc cancels · Backspace clears.</p>
+  <div id="groups"></div>
+  <div class="bar"><button class="btn primary" id="save" disabled>Save</button><span class="saved" id="saved">All changes saved</span></div>
+ </section>
+</main>
+<dialog id="dlg"><form method="dialog"><strong id="dlgtitle"></strong><p id="dlgtext"></p><input type="text" id="dlgin"><div class="dlgbar"><button class="btn" value="cancel" formnovalidate>Cancel</button><button class="btn primary" value="ok" id="dlgok">OK</button></div></form></dialog>
+<input type="file" id="file" accept=".json" hidden>
+<script>
+let cfg, listening=null, appendMode=false, dirty=false, layer="", hist=[], fut=[], live=true;
+const isMac=/Mac/.test(navigator.platform);
+const GROUPS=[["Top row",[1,2,3,4]],["Second row",[5,6,7,8,9]],["Side buttons",[10,11]],["Bottom buttons",[12,13,14,15]]];
+const KEYMAP={" ":"space","ArrowLeft":"left","ArrowRight":"right","ArrowUp":"up","ArrowDown":"down","Enter":"return","Escape":"esc","Tab":"tab","Backspace":"backspace","Delete":"delete","Home":"home","End":"end","PageUp":"page_up","PageDown":"page_down"};
+const PRETTY={cmd:isMac?"⌘":"Win",ctrl:isMac?"⌃":"Ctrl",shift:isMac?"⇧":"Shift",opt:isMac?"⌥":"Alt",alt:isMac?"⌥":"Alt",space:"Space",left:"←",right:"→",up:"↑",down:"↓",return:"Enter",backspace:"Backspace",delete:"Del",esc:"Esc",tab:"Tab",home:"Home",end:"End",page_up:"PgUp",page_down:"PgDn",wheelup:"Scroll ↑",wheeldown:"Scroll ↓"};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const P=()=>cfg.profiles[cfg.active_profile];
+const steps=a=>a?a.split(">").map(s=>s.trim()).filter(Boolean):[];
+function keys(a){const st=steps(a);if(!st.length)return'<span class="none">Not set</span>';
+ return st.map(s=>/^wait/.test(s)?`<span class="wait">pause ${s.slice(4).trim()||100} ms</span>`:s.split("+").map(k=>`<kbd>${PRETTY[k]||k.toUpperCase()}</kbd>`).join("")).join('<span class="sep">›</span>')}
+const L=n=>(P()["labels"+layer]||{})[n]||"";
+const isShift=n=>String(P().shift_button||"")===String(n);
+
+function slot(id){const p=P();
+ if(id[0]==="b"){const n=id.slice(1),k="buttons"+layer;return{get:()=>(p[k]||{})[n]||"",set:v=>{p[k]=p[k]||{};p[k][n]=v}}}
+ const [o,s]={jl:["jog","left"],jr:["jog","right"],sl:["shuttle","left"],sr:["shuttle","right"],ss:["shuttle","stop"]}[id];
+ const ob=o==="jog"&&layer?"jog2":o;
+ return{get:()=>(p[ob]||{})[s]||"",set:v=>{p[ob]=p[ob]||{left:"",right:""};p[ob][s]=v}}}
+
+/* ---------- history ---------- */
+function snapshot(){hist.push(JSON.stringify(cfg));if(hist.length>100)hist.shift();fut=[];updHist()}
+function updHist(){$("undo").disabled=!hist.length;$("redo").disabled=!fut.length}
+function undo(){if(!hist.length)return;fut.push(JSON.stringify(cfg));cfg=JSON.parse(hist.pop());renderAll();mark();updHist()}
+function redo(){if(!fut.length)return;hist.push(JSON.stringify(cfg));cfg=JSON.parse(fut.pop());renderAll();mark();updHist()}
+$("undo").onclick=undo;$("redo").onclick=redo;
+
+/* ---------- rendering ---------- */
+function renderDevice(){const k=n=>{const sh=isShift(n);return `<button class="k${sh?" shiftkey":""}" id="d${n}" data-s="b${n}" title="Button ${n}">${sh?"Shift":esc(L(n))||n}<small>${n}</small></button>`};
+ $("device").innerHTML=`<div class="row">${[1,2,3,4].map(k).join("")}</div><div class="row">${[5,6,7,8,9].map(k).join("")}</div>
+ <div class="mid">${k(10)}<div class="ring" data-s="sl" title="Shuttle ring"><span class="ind" id="ind"></span><span class="jogwrap" id="jogw"><div class="jog" data-s="jl" title="Jog wheel"><span class="dimple"></span></div></span></div>${k(11)}</div>
+ <div class="row" style="gap:150px">${k(12)}${k(13)}</div><div class="row" style="gap:150px">${k(14)}${k(15)}</div>`;
+ $("device").querySelectorAll("[data-s]").forEach(e=>e.onclick=ev=>{ev.stopPropagation();select(e.dataset.s,true)})}
+
+function item(id,num,name,editable){
+ if(id[0]==="b"&&isShift(id.slice(1)))return `<div class="item" id="r_${id}"><span class="num">${num}</span><span class="name" style="color:var(--mute)">Shift — hold for the second layer</span><span></span><span></span></div>`;
+ return `<div class="item" id="r_${id}"><span class="num">${num}</span>
+ ${editable?`<input class="name" data-n="${id.slice(1)}" value="${esc(name)}" placeholder="Name this button">`:`<span class="name">${name}</span>`}
+ <button class="cap" data-id="${id}">${keys(slot(id).get())}</button><button class="more" data-id="${id}" title="Add a step or pause">⋯</button></div>`}
+
+function renderGroups(){const p=P(),sh=p.shuttle;let h="";
+ for(const [t,ns] of GROUPS)h+=`<div class="card"><h2>${t}</h2>${ns.map(n=>item("b"+n,n,L(n),true)).join("")}</div>`;
+ h+=`<div class="card"><h2>Jog wheel${layer?" (while Shift is held)":""}</h2>${item("jl","⟲","Jog left · each click")}${item("jr","⟳","Jog right · each click")}</div>`;
+ if(!layer){const sp=p.speed||1;
+ h+=`<div class="card"><h2>Shuttle ring</h2>${item("sl","«","Turn left")}${item("sr","»","Turn right")}${sh.mode==="speed"?item("ss","■","Back to centre (stop)"):""}
+ <div class="opts"><label for="smode">Behaviour</label><div><select id="smode"><option value="repeat">Repeat the key — faster the further you turn</option><option value="speed">Press once per notch — for players that speed up on J/L</option></select></div>
+ ${sh.mode==="speed"?"":`<label for="speed">Repeat speed</label><div class="inline"><input type="range" id="speed" min="0.5" max="2" step="0.25" value="${sp}"><output id="spo">${sp}×</output></div>`}
+ <label for="dz">Dead zone</label><div class="inline"><input type="range" id="dz" min="0" max="3" step="1" value="${sh.deadzone||0}"><output id="dzo">${sh.deadzone||0}</output><span>notches ignored around centre</span></div>
+ <label>Ignore last right notch</label><div class="inline"><button class="switch" id="ire" role="switch" aria-checked="${sh.ignore_right_end!==false}" aria-label="Ignore last right notch"></button><span>Stops phantom presses from a worn ring sensor</span></div></div></div>`}
+ $("groups").innerHTML=h;
+ document.querySelectorAll(".cap").forEach(b=>b.onclick=e=>{e.stopPropagation();select(b.dataset.id,false);listen(b,false)});
+ document.querySelectorAll(".more").forEach(b=>b.onclick=e=>{e.stopPropagation();moreMenu(b)});
+ document.querySelectorAll("input.name").forEach(i=>{i.onfocus=snapshot;i.oninput=()=>{const k="labels"+layer;P()[k]=P()[k]||{};P()[k][i.dataset.n]=i.value;mark();renderDevice()}});
+ if(!layer){$("smode").value=sh.mode||"repeat";$("smode").onchange=e=>{snapshot();sh.mode=e.target.value;mark();renderGroups()};
+  if($("speed"))$("speed").oninput=e=>{const f=+e.target.value;p.speed=f;sh.rates_hz=[1,1.5,2.5,4,6,9,12].map(r=>+(r*f).toFixed(2));$("spo").textContent=f+"×";mark()};
+  $("dz").oninput=e=>{sh.deadzone=+e.target.value;$("dzo").textContent=e.target.value;mark()};
+  $("ire").onclick=e=>{snapshot();sh.ignore_right_end=!(sh.ignore_right_end!==false);e.currentTarget.setAttribute("aria-checked",sh.ignore_right_end);mark()}}}
+
+function renderProfileOpts(){const p=P();
+ $("match").value=(p.match||[]).join(", ");
+ $("auto").setAttribute("aria-checked",!!cfg.auto_switch);
+ $("shiftsel").innerHTML=`<option value="">None</option>`+Array.from({length:15},(_,i)=>`<option value="${i+1}">Button ${i+1}</option>`).join("");
+ $("shiftsel").value=p.shift_button||"";
+ $("tabs").style.display=p.shift_button?"flex":"none";if(!p.shift_button)layer="";
+ document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.l===layer))}
+$("match").onfocus=snapshot;$("match").oninput=e=>{P().match=e.target.value.split(",").map(s=>s.trim()).filter(Boolean);mark()};
+$("auto").onclick=e=>{snapshot();cfg.auto_switch=!cfg.auto_switch;e.currentTarget.setAttribute("aria-checked",cfg.auto_switch);mark()};
+$("shiftsel").onchange=e=>{snapshot();P().shift_button=e.target.value;mark();renderAll()};
+document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{layer=b.dataset.l;renderAll()});
+
+function renderProfiles(){$("profile").innerHTML=Object.keys(cfg.profiles).map(n=>`<option ${n===cfg.active_profile?"selected":""}>${esc(n)}</option>`).join("")}
+function renderAll(){renderProfiles();renderProfileOpts();renderDevice();renderGroups()}
+
+/* ---------- selecting & recording ---------- */
+function select(id,scroll){document.querySelectorAll(".sel").forEach(e=>e.classList.remove("sel"));
+ const r=$("r_"+id);if(r){r.classList.add("sel");if(scroll)r.scrollIntoView({block:"center",behavior:"smooth"})}
+ const d=document.querySelector(`#device [data-s="${id}"]`);if(d)d.classList.add("sel")}
+function listen(b,append){stop();listening=b;appendMode=append;b.classList.add("listen");b.innerHTML=(append?keys(slot(b.dataset.id).get())+'<span class="sep">›</span>':"")+'<span class="hint">Press a shortcut…</span>'}
+function stop(){if(!listening)return;listening.classList.remove("listen");listening.innerHTML=keys(slot(listening.dataset.id).get());listening=null}
+function commit(step){const s=slot(listening.dataset.id);snapshot();s.set(appendMode&&s.get()?s.get()+" > "+step:step);mark();stop();renderDevice()}
+document.addEventListener("keydown",e=>{
+ if(!listening){const mod=e.ctrlKey||e.metaKey;if(document.activeElement.tagName==="INPUT")return;
+  if(mod&&e.key.toLowerCase()==="s"){e.preventDefault();save()}else if(mod&&e.key.toLowerCase()==="z"&&!e.shiftKey){e.preventDefault();undo()}else if(mod&&(e.key.toLowerCase()==="y"||(e.shiftKey&&e.key.toLowerCase()==="z"))){e.preventDefault();redo()}return}
+ e.preventDefault();if(["Meta","Shift","Alt","Control","OS"].includes(e.key))return;
+ const mods=e.metaKey||e.ctrlKey||e.altKey||e.shiftKey;
+ if(e.key==="Escape"&&!mods){stop();return}
+ if(e.key==="Backspace"&&!mods&&!appendMode){snapshot();slot(listening.dataset.id).set("");mark();stop();renderDevice();return}
+ const m=[];if(e.metaKey)m.push("cmd");if(e.ctrlKey)m.push("ctrl");if(e.altKey)m.push(isMac?"opt":"alt");if(e.shiftKey)m.push("shift");
+ let k=KEYMAP[e.key]||(/^F\d+$/.test(e.key)?e.key.toLowerCase():null);
+ if(!k&&e.code.startsWith("Key"))k=e.code.slice(3).toLowerCase();
+ if(!k&&e.code.startsWith("Digit"))k=e.code.slice(5);
+ if(!k&&e.key.length===1)k=e.key.toLowerCase();
+ if(k)commit([...m,k].join("+"))});
+document.addEventListener("wheel",e=>{if(!listening)return;e.preventDefault();const m=[];if(e.metaKey)m.push("cmd");if(e.ctrlKey)m.push("ctrl");if(e.altKey)m.push(isMac?"opt":"alt");if(e.shiftKey)m.push("shift");
+ commit([...m,e.deltaY<0?"wheelup":"wheeldown"].join("+"))},{passive:false});
+document.addEventListener("click",e=>{if(listening&&!listening.contains(e.target))stop();if(!$("menu").contains(e.target))$("menu").classList.remove("open");document.querySelectorAll(".pop").forEach(p=>{if(!p.contains(e.target))p.remove()})});
+
+function moreMenu(btn){document.querySelectorAll(".pop").forEach(p=>p.remove());const id=btn.dataset.id,s=slot(id);
+ const m=document.createElement("div");m.className="menu open pop";m.style.cssText="position:absolute";m.innerHTML=`<div style="display:block;right:0;top:0">
+ <button data-x="step">Add another step…</button><button data-x="wait">Add a pause (200 ms)</button><button data-x="last" ${steps(s.get()).length>1?"":"disabled"}>Remove last step</button><hr><button data-x="clear">Clear</button></div>`;
+ btn.parentElement.style.position="relative";btn.parentElement.appendChild(m);m.style.right="12px";m.style.top="36px";
+ m.querySelectorAll("button").forEach(b=>b.onclick=ev=>{ev.stopPropagation();m.remove();const x=b.dataset.x,cap=btn.previousElementSibling;
+  if(x==="step"){listen(cap,true);return}
+  snapshot();const st=steps(s.get());
+  if(x==="wait")s.set([...st,"wait 200"].join(" > "));if(x==="last")s.set(st.slice(0,-1).join(" > "));if(x==="clear")s.set("");
+  mark();cap.innerHTML=keys(s.get());renderDevice()})}
+
+/* ---------- saving, profiles, tools ---------- */
+function mark(){dirty=true;$("save").disabled=false;$("saved").textContent="Unsaved changes"}
+async function save(){await fetch("/config",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(cfg)});dirty=false;$("save").disabled=true;$("saved").textContent="Saved · active now"}
+$("save").onclick=save;
+$("profile").onchange=e=>{cfg.active_profile=e.target.value;layer="";renderAll();save()};
+function ask(title,text,val,okLabel){return new Promise(res=>{$("dlgtitle").textContent=title;$("dlgtext").textContent=text||"";$("dlgin").hidden=val===null;$("dlgin").value=val||"";$("dlgok").textContent=okLabel||"OK";
+ $("dlg").onclose=()=>res($("dlg").returnValue==="ok"?(val===null?true:$("dlgin").value.trim()):null);$("dlg").showModal()})}
+function info(title,text){return ask(title,text,null,"OK")}
+$("menubtn").onclick=e=>{e.stopPropagation();$("menu").classList.toggle("open")};
+document.querySelectorAll("#menu>div button").forEach(b=>b.onclick=()=>{$("menu").classList.remove("open");actions[b.dataset.a]()});
+const actions={
+ async dup(){const n=await ask("Duplicate profile","Name for the copy",cfg.active_profile+" copy");if(!n||cfg.profiles[n])return;snapshot();cfg.profiles[n]=JSON.parse(JSON.stringify(P()));cfg.active_profile=n;renderAll();save()},
+ async rename(){const o=cfg.active_profile,n=await ask("Rename profile","",o);if(!n||n===o||cfg.profiles[n])return;snapshot();const ps={};for(const k in cfg.profiles)ps[k===o?n:k]=cfg.profiles[k];cfg.profiles=ps;cfg.active_profile=n;renderAll();save()},
+ async del(){if(Object.keys(cfg.profiles).length<2)return info("Can't delete","You need at least one profile.");if(!await ask("Delete profile?",`“${cfg.active_profile}” will be removed. You can undo this until you close the page.`,null,"Delete"))return;snapshot();delete cfg.profiles[cfg.active_profile];cfg.active_profile=Object.keys(cfg.profiles)[0];renderAll();save()},
+ async reset(){const d=await(await fetch("/defaults")).json(),n=cfg.active_profile;if(!d.profiles[n])return info("No defaults","This profile isn't one of the built-in ones, so there's nothing to reset it to.");if(!await ask("Reset profile?",`Put “${n}” back to the built-in layout?`,null,"Reset"))return;snapshot();cfg.profiles[n]=d.profiles[n];renderAll();save()},
+ print:printSheet,
+ export(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({profiles:cfg.profiles},null,1)],{type:"application/json"}));a.download="shuttlepro-profiles.json";a.click()},
+ import(){$("file").click()},
+ async update(){$("banner").textContent="Checking for updates…";$("banner").classList.add("show");
+  try{const r=await(await fetch("/update",{method:"POST"})).json();$("banner").textContent=r.msg;if(r.restart)setTimeout(()=>location.reload(),4000);else setTimeout(()=>$("banner").classList.remove("show"),6000)}catch(e){$("banner").textContent="Update failed."}},
+ async quit(){if(dirty)await save();await fetch("/quit",{method:"POST"});document.body.innerHTML='<p style="padding:40px;text-align:center;color:var(--mute)">ShuttlePRO stopped. Double-click the desktop icon to start it again.</p>'}};
+$("file").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());const ps=d.profiles||{};const names=Object.keys(ps);if(!names.length)throw 0;snapshot();for(const n of names)cfg.profiles[cfg.profiles[n]?n+" (imported)":n]=ps[n];renderAll();save();info("Imported",`Added ${names.length} profile(s).`)}catch(_){info("Couldn't import","That file doesn't look like a ShuttlePRO profile export.")}e.target.value=""};
+
+function printSheet(){const p=P(),row=(n)=>{const l1=(p.labels||{})[n]||"",l2=(p.labels2||{})[n]||"";return isShift(n)?`<tr><td>${n}</td><td colspan=2><b>Shift</b> (hold)</td></tr>`:`<tr><td>${n}</td><td>${esc(l1)}<div class=k>${keys((p.buttons||{})[n])}</div></td><td>${esc(l2)}<div class=k>${(p.buttons2||{})[n]?keys(p.buttons2[n]):""}</div></td></tr>`};
+ const w=window.open("","_blank");w.document.write(`<!DOCTYPE html><title>ShuttlePRO cheat sheet</title><style>body{font:13px "Segoe UI",system-ui,sans-serif;margin:28px;color:#111}h1{font-size:20px;margin:0 0 4px}p{color:#666;margin:0 0 16px}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #ddd;padding:6px 8px;text-align:left;vertical-align:top}th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#777}td:first-child{width:28px;font-weight:700;color:#e8622c}kbd{font:600 11px Consolas,monospace;border:1px solid #ccc;border-bottom-width:2px;border-radius:4px;padding:1px 5px}.k{margin-top:3px}.sep{color:#999;margin:0 2px}.wait{color:#888;font-style:italic;font-size:11px}.none{color:#bbb}</style>
+ <h1>ShuttlePRO — ${esc(cfg.active_profile)}</h1><p>Buttons are numbered row by row from the top: 1–4, 5–9, 10–11 at the sides of the wheel, 12–15 at the bottom.</p>
+ <table><tr><th>#</th><th>Press</th><th>${p.shift_button?"Hold Shift ("+p.shift_button+") + press":""}</th></tr>${Array.from({length:15},(_,i)=>row(i+1)).join("")}
+ <tr><td>⟲⟳</td><td>Jog wheel<div class=k>${keys(p.jog.left)} / ${keys(p.jog.right)}</div></td><td>${p.jog2?`Jog with Shift<div class=k>${keys(p.jog2.left)} / ${keys(p.jog2.right)}</div>`:""}</td></tr>
+ <tr><td>«»</td><td>Shuttle ring<div class=k>${keys(p.shuttle.left)} / ${keys(p.shuttle.right)}</div></td><td></td></tr></table><script>onload=()=>print()<\/script>`);w.document.close()}
+
+$("live").onclick=e=>{live=!live;fetch("/live",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(live)})};
+
+/* ---------- live state ---------- */
+let lastBtns="",lastN=0,tt,lastShift=false;
+async function poll(){try{const s=await(await fetch("/state")).json();
+ $("status").className="pill"+(s.connected?" on":"");$("status").innerHTML=`<i></i>${s.connected?s.device+" connected":"Looking for device…"}`;
+ live=s.live;$("live").setAttribute("aria-checked",s.live);$("testpill").hidden=s.live;
+ $("winnow").textContent=s.window||"—";
+ if(s.active!==cfg.active_profile&&cfg.profiles[s.active]&&!dirty){cfg.active_profile=s.active;layer="";renderAll()}
+ if(P().shift_button&&s.shift!==lastShift){lastShift=s.shift;if(!listening){layer=s.shift?"2":"";renderAll()}}
+ document.querySelectorAll(".k.down").forEach(e=>e.classList.remove("down"));
+ s.buttons.forEach(n=>{const e=$("d"+n);if(e)e.classList.add("down")});
+ const k=s.buttons.filter(n=>!isShift(n)).join(",");if(k&&k!==lastBtns&&!listening)select("b"+k.split(",")[0],true);lastBtns=k;
+ if(s.last_n!==lastN){if(lastN){$("toast").textContent=s.last;$("toast").classList.add("show");clearTimeout(tt);tt=setTimeout(()=>$("toast").classList.remove("show"),900)}lastN=s.last_n}
+ const ind=$("ind");if(ind)ind.style.transform=`rotate(${s.shuttle*16}deg)`;const jw=$("jogw");if(jw)jw.style.transform=`rotate(${s.jog*24}deg)`;
+}catch(e){$("status").className="pill";$("status").innerHTML="<i></i>Driver not running"}
+setTimeout(poll,80)}
+fetch("/config").then(r=>r.json()).then(c=>{cfg=c;renderAll();poll()});
+window.onbeforeunload=()=>dirty?true:undefined;
+</script></body></html>

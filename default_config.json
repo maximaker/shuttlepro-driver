@@ -1,0 +1,241 @@
+{
+ "auto_switch": true,
+ "active_profile": "Riverside (Windows)",
+ "profiles": {
+  "Riverside (Windows)": {
+   "match": [
+    "riverside"
+   ],
+   "buttons": {
+    "1": "ctrl+z",
+    "2": "ctrl+shift+z",
+    "3": "ctrl+wheeldown",
+    "4": "ctrl+wheelup",
+    "5": "j",
+    "6": "s",
+    "7": "space",
+    "8": "backspace",
+    "9": "l",
+    "11": "r",
+    "12": "home",
+    "13": "end",
+    "14": "ctrl+k",
+    "15": "ctrl+alt+k"
+   },
+   "labels": {
+    "1": "Undo",
+    "2": "Redo",
+    "3": "Zoom out",
+    "4": "Zoom in",
+    "5": "Back 5 s",
+    "6": "Split",
+    "7": "Play / Pause",
+    "8": "Delete",
+    "9": "Forward 5 s",
+    "10": "Shift (hold)",
+    "11": "Restore",
+    "12": "To start",
+    "13": "To end",
+    "14": "Search",
+    "15": "Shortcuts list"
+   },
+   "shift_button": "10",
+   "buttons2": {
+    "5": "left > left > left > left > left",
+    "6": "s > l > s",
+    "7": "j > space",
+    "8": "m",
+    "9": "right > right > right > right > right",
+    "11": "m",
+    "3": "ctrl+wheeldown > ctrl+wheeldown > ctrl+wheeldown > ctrl+wheeldown > ctrl+wheeldown > ctrl+wheeldown",
+    "4": "ctrl+wheelup > ctrl+wheelup > ctrl+wheelup > ctrl+wheelup > ctrl+wheelup > ctrl+wheelup"
+   },
+   "labels2": {
+    "3": "Zoom out a lot",
+    "4": "Zoom in a lot",
+    "5": "Nudge back \u00d75",
+    "6": "Split 5 s chunk",
+    "7": "Replay last 5 s",
+    "8": "Mute region",
+    "9": "Nudge forward \u00d75",
+    "11": "Mute region"
+   },
+   "jog": {
+    "left": "left",
+    "right": "right"
+   },
+   "jog2": {
+    "left": "ctrl+wheeldown",
+    "right": "ctrl+wheelup"
+   },
+   "shuttle": {
+    "mode": "repeat",
+    "left": "j",
+    "right": "l",
+    "stop": "k",
+    "deadzone": 0,
+    "ignore_right_end": true,
+    "rates_hz": [
+     1,
+     1.5,
+     2.5,
+     4,
+     6,
+     9,
+     12
+    ]
+   },
+   "speed": 1,
+   "platform": "win"
+  },
+  "Riverside (Mac)": {
+   "match": [
+    "riverside"
+   ],
+   "buttons": {
+    "1": "cmd+z",
+    "2": "cmd+shift+z",
+    "3": "cmd+wheeldown",
+    "4": "cmd+wheelup",
+    "5": "j",
+    "6": "s",
+    "7": "space",
+    "8": "backspace",
+    "9": "l",
+    "11": "r",
+    "12": "home",
+    "13": "end",
+    "14": "cmd+k",
+    "15": "cmd+opt+k"
+   },
+   "labels": {
+    "1": "Undo",
+    "2": "Redo",
+    "3": "Zoom out",
+    "4": "Zoom in",
+    "5": "Back 5 s",
+    "6": "Split",
+    "7": "Play / Pause",
+    "8": "Delete",
+    "9": "Forward 5 s",
+    "10": "Shift (hold)",
+    "11": "Restore",
+    "12": "To start",
+    "13": "To end",
+    "14": "Search",
+    "15": "Shortcuts list"
+   },
+   "shift_button": "10",
+   "buttons2": {
+    "5": "left > left > left > left > left",
+    "6": "s > l > s",
+    "7": "j > space",
+    "8": "m",
+    "9": "right > right > right > right > right",
+    "11": "m",
+    "3": "cmd+wheeldown > cmd+wheeldown > cmd+wheeldown > cmd+wheeldown > cmd+wheeldown > cmd+wheeldown",
+    "4": "cmd+wheelup > cmd+wheelup > cmd+wheelup > cmd+wheelup > cmd+wheelup > cmd+wheelup"
+   },
+   "labels2": {
+    "3": "Zoom out a lot",
+    "4": "Zoom in a lot",
+    "5": "Nudge back \u00d75",
+    "6": "Split 5 s chunk",
+    "7": "Replay last 5 s",
+    "8": "Mute region",
+    "9": "Nudge forward \u00d75",
+    "11": "Mute region"
+   },
+   "jog": {
+    "left": "left",
+    "right": "right"
+   },
+   "jog2": {
+    "left": "cmd+wheeldown",
+    "right": "cmd+wheelup"
+   },
+   "shuttle": {
+    "mode": "repeat",
+    "left": "j",
+    "right": "l",
+    "stop": "k",
+    "deadzone": 0,
+    "ignore_right_end": true,
+    "rates_hz": [
+     1,
+     1.5,
+     2.5,
+     4,
+     6,
+     9,
+     12
+    ]
+   },
+   "speed": 1,
+   "platform": "mac"
+  },
+  "General editing (Windows)": {
+   "match": [],
+   "buttons": {
+    "1": "ctrl+z",
+    "2": "ctrl+y",
+    "3": "ctrl+x",
+    "4": "ctrl+v",
+    "5": "i",
+    "6": "o",
+    "7": "m",
+    "8": "ctrl+b",
+    "9": "backspace",
+    "10": "home",
+    "11": "end",
+    "12": "space",
+    "13": "ctrl+s",
+    "14": "ctrl+-",
+    "15": "ctrl+="
+   },
+   "labels": {
+    "1": "Undo",
+    "2": "Redo",
+    "3": "Cut",
+    "4": "Paste",
+    "5": "Mark in",
+    "6": "Mark out",
+    "7": "Marker",
+    "8": "Split",
+    "9": "Delete",
+    "10": "To start",
+    "11": "To end",
+    "12": "Play / Pause",
+    "13": "Save",
+    "14": "Zoom out",
+    "15": "Zoom in"
+   },
+   "shift_button": "",
+   "buttons2": {},
+   "labels2": {},
+   "jog": {
+    "left": "left",
+    "right": "right"
+   },
+   "shuttle": {
+    "mode": "speed",
+    "left": "j",
+    "right": "l",
+    "stop": "k",
+    "deadzone": 0,
+    "ignore_right_end": true,
+    "rates_hz": [
+     1,
+     2,
+     4,
+     7,
+     10,
+     15,
+     22
+    ]
+   },
+   "speed": 1,
+   "platform": "win"
+  }
+ }
+}
