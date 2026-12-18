@@ -2,6 +2,95 @@
  "auto_switch": true,
  "active_profile": "Riverside (Windows)",
  "profiles": {
+  "Cum e Studio (Chrome)": {
+   "match": [
+    "studio \u00b7"
+   ],
+   "platform": "win",
+   "buttons": {
+    "1": "ctrl+z",
+    "2": "ctrl+shift+z",
+    "3": "ctrl+wheeldown",
+    "4": "ctrl+wheelup",
+    "5": "shift+left",
+    "6": "s",
+    "7": "space",
+    "8": "delete",
+    "9": "shift+right",
+    "11": "r",
+    "12": "home",
+    "13": "end",
+    "14": "ctrl+f",
+    "15": "?"
+   },
+   "labels": {
+    "1": "Undo",
+    "2": "Redo",
+    "3": "Zoom out",
+    "4": "Zoom in",
+    "5": "Back 1 s",
+    "6": "Split",
+    "7": "Play / Pause",
+    "8": "Delete",
+    "9": "Forward 1 s",
+    "10": "Shift (hold)",
+    "11": "Loop",
+    "12": "To start",
+    "13": "To end",
+    "14": "Find in transcript",
+    "15": "Shortcuts list"
+   },
+   "shift_button": "10",
+   "buttons2": {
+    "3": "ctrl+wheeldown > ctrl+wheeldown > ctrl+wheeldown > ctrl+wheeldown > ctrl+wheeldown",
+    "4": "ctrl+wheelup > ctrl+wheelup > ctrl+wheelup > ctrl+wheelup > ctrl+wheelup",
+    "5": "shift+alt+left",
+    "6": "m",
+    "7": "c",
+    "8": "esc",
+    "9": "shift+alt+right",
+    "11": "v",
+    "12": "z",
+    "13": "e"
+   },
+   "labels2": {
+    "3": "Zoom out a lot",
+    "4": "Zoom in a lot",
+    "5": "Select back 0.1 s",
+    "6": "Marker",
+    "7": "Note at cursor",
+    "8": "Deselect",
+    "9": "Select forward 0.1 s",
+    "11": "Speed",
+    "12": "Zoom to selection",
+    "13": "Word editor"
+   },
+   "jog": {
+    "left": "left",
+    "right": "right"
+   },
+   "jog2": {
+    "left": "ctrl+wheeldown",
+    "right": "ctrl+wheelup"
+   },
+   "shuttle": {
+    "mode": "repeat",
+    "left": "left",
+    "right": "right",
+    "stop": "",
+    "deadzone": 0,
+    "ignore_right_end": true,
+    "rates_hz": [
+     4,
+     8,
+     12,
+     18,
+     25,
+     35,
+     50
+    ]
+   }
+  },
   "Riverside (Windows)": {
    "match": [
     "riverside"
