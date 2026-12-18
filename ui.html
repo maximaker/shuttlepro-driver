@@ -28,35 +28,35 @@ main{display:grid;grid-template-columns:360px 1fr;gap:26px;padding:24px;max-widt
 .left{position:sticky;top:76px}
 .device{position:relative;width:380px;height:700px;margin:auto;zoom:.94;filter:drop-shadow(0 26px 28px #0007)}
 .device>svg{position:absolute;inset:0}
-.k{position:absolute;transform:translate(-50%,-50%) rotate(var(--r,0deg));width:54px;height:41px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(110% 85% at 50% 22%,#ffffff 0%,#ececea 40%,#c4c4c0 85%,#a9a9a5 100%);border:1px solid #5d5d5a;color:#1e1e1e;font-size:10px;font-weight:650;line-height:1.05;letter-spacing:-.01em;padding:0 5px;cursor:pointer;transition:transform .08s,background .1s;overflow:hidden;box-shadow:0 0 0 3px #ffffff14,0 2px 0 #0a0a0a,0 4px 6px #000b,inset 0 -4px 5px #0003,inset 0 2px 1px #fff}
-.k .ki{width:18px;height:18px;color:#2a2a2a;transform:rotate(calc(-1*var(--r,0deg)));flex:none}.k.side .ki{color:#d8d8d5;transform:none}.k.shiftkey .ki,.k.down .ki{color:#fff}
+.k{position:absolute;transform:translate(-50%,-50%) rotate(var(--r,0deg));width:57px;height:44px;border-radius:46%/52%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(110% 85% at 50% 22%,#ffffff 0%,#ececea 40%,#c4c4c0 85%,#a9a9a5 100%);border:2.5px solid #d6d6d2;color:#1e1e1e;font-size:10px;font-weight:650;line-height:1.05;letter-spacing:-.01em;padding:0 5px;cursor:pointer;transition:transform .08s,background .1s;overflow:hidden;box-shadow:0 0 0 1px #6c6c68,0 0 0 3px #ffffff10,0 2px 0 #0a0a0a,0 4px 6px #000b,inset 0 -4px 6px #0002,inset 0 2px 2px #fff}
+.k .ki{width:18px;height:18px;color:#2a2a2a;transform:rotate(calc(-1*var(--r,0deg)));flex:none}.k.side .ki{color:#d8d8d5;transform:rotate(calc(-1*var(--r,0deg)))}.k.shiftkey .ki,.k.down .ki{color:#fff}
 .k:hover{background:radial-gradient(120% 90% at 50% 25%,#fff,#ececea 50%,#cfcfcb)}
 .k.sel{outline:3px solid var(--acc);outline-offset:1px}
 .k.down{background:var(--acc);color:#fff;transform:translate(-50%,-50%) rotate(var(--r,0deg)) scale(.93)}
 .k.shiftkey{background:radial-gradient(120% 90% at 50% 25%,#9a9a97,#6f6f6c);color:#fff}
-.k.side{width:30px;height:102px;border-radius:15px;background:linear-gradient(90deg,#141415,#2c2c2e 45%,#19191a);border-color:#000;color:#d8d8d5;box-shadow:0 1px 0 #ffffff1a,0 3px 6px #000a,inset 0 1px 1px #ffffff26}
+.k.side{width:30px;height:100px;border-radius:15px/22px;background:linear-gradient(90deg,#141415,#2c2c2e 45%,#19191a);border-color:#000;color:#d8d8d5;box-shadow:0 1px 0 #ffffff1a,0 3px 6px #000a,inset 0 1px 1px #ffffff26}
 .k.side{flex-direction:row;gap:4px}.k.side small{margin:0;color:#aaa}
 .k.side.shiftkey{background:linear-gradient(90deg,#3a3a3c,#5a5a5d 45%,#3a3a3c);color:#fff}
-.k.arcbar{width:110px;height:80px;background:none;border:0;box-shadow:none;border-radius:0;pointer-events:none;overflow:visible}
+.k.arcbar{width:130px;height:100px;background:none;border:0;box-shadow:none;border-radius:0;pointer-events:none;overflow:visible}
 .k.arcbar .arcs{position:absolute;inset:0;overflow:visible}
 .k.arcbar path{fill:none;stroke-linecap:round;pointer-events:stroke;cursor:pointer;transition:stroke .1s}
-.k.arcbar .rim{stroke:#4f4f4c;stroke-width:27;filter:drop-shadow(0 3px 3px #000b)}
-.k.arcbar .cap{stroke:#d9d9d5;stroke-width:24}
-.k.arcbar .shine{stroke:#fbfbf9;stroke-width:12;transform:translateY(-2px);opacity:.9;pointer-events:none}
+.k.arcbar .rim{stroke:#9a9a96;stroke-width:31;filter:drop-shadow(0 3px 3px #000b)}
+.k.arcbar .cap{stroke:#dcdcd8;stroke-width:27}
+.k.arcbar .shine{stroke:#fbfbf9;stroke-width:13;transform:translateY(-2px);opacity:.9;pointer-events:none}
 .k.arcbar:hover .cap{stroke:#ececea}
 .k.arcbar.down .cap,.k.arcbar.down .shine{stroke:var(--acc)}
 .k.arcbar.sel{outline:none}.k.arcbar.sel .rim{stroke:var(--acc);stroke-width:31}
 .k.arcbar .ki{position:relative;z-index:1;pointer-events:none}
 .k.arcbar.down{background:none;transform:translate(-50%,-50%)}
-.ring{position:absolute;left:182px;top:302px;width:204px;height:204px;margin:-102px 0 0 -102px;border-radius:50%;background:radial-gradient(circle closest-side,#161618 0 69%,#2a2a2d 70%,#0d0d0e 73%,#141415 100%);display:grid;place-items:center;cursor:pointer;box-shadow:0 0 0 2px #0a0a0a,0 0 0 3px #ffffff10,0 3px 6px #0009}
-.ring::before{content:"";position:absolute;inset:3px;border-radius:50%;background:repeating-conic-gradient(from 2deg,#303034 0 3deg,transparent 3deg 8.2deg);-webkit-mask:radial-gradient(circle closest-side,transparent 0 76%,#000 78% 95%,transparent 97%);mask:radial-gradient(circle closest-side,transparent 0 76%,#000 78% 95%,transparent 97%)}
+.ring{position:absolute;left:182px;top:302px;width:184px;height:184px;margin:-92px 0 0 -92px;border-radius:50%;background:radial-gradient(circle closest-side,#161618 0 69%,#2a2a2d 70%,#0d0d0e 73%,#141415 100%);display:grid;place-items:center;cursor:pointer;box-shadow:0 0 0 2px #0a0a0a,0 0 0 3px #ffffff10,0 3px 6px #0009}
+.ring::before{content:"";position:absolute;inset:3px;border-radius:50%;background:repeating-conic-gradient(from 2deg,#38383c 0 3.4deg,transparent 3.4deg 8.6deg);-webkit-mask:radial-gradient(circle closest-side,transparent 0 78%,#000 80% 95%,transparent 97%);mask:radial-gradient(circle closest-side,transparent 0 78%,#000 80% 95%,transparent 97%)}
 .ring.sel{box-shadow:0 0 0 3px var(--acc)}
-.ind{position:absolute;top:3px;left:50%;width:6px;height:16px;margin-left:-3px;background:var(--acc);border-radius:3px;transform-origin:3px 99px;transition:transform .1s;z-index:2}
+.ind{position:absolute;top:3px;left:50%;width:6px;height:16px;margin-left:-3px;background:var(--acc);border-radius:3px;transform-origin:3px 89px;transition:transform .1s;z-index:2}
 .jogwrap{position:relative;z-index:1;transition:transform .08s}
-.jog{width:139px;height:139px;border-radius:50%;background:radial-gradient(circle at 35% 25%,#b3aea6 0%,#8e8a83 45%,#6c6862 100%);cursor:pointer;position:relative;box-shadow:0 0 0 2px #050505,0 0 0 4px #3a3a3d,inset 0 1px 1px #fff6,inset 0 -2px 4px #0006}
+.jog{width:132px;height:132px;border-radius:50%;background:radial-gradient(circle at 35% 25%,#b3aea6 0%,#8e8a83 45%,#6c6862 100%);cursor:pointer;position:relative;box-shadow:0 0 0 2px #050505,0 0 0 4px #3a3a3d,inset 0 1px 1px #fff6,inset 0 -2px 4px #0006}
 .jog.sel{box-shadow:0 0 0 3px var(--acc)}
-.jog .dimple{position:absolute;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 42% 38%,#3b3936 0%,#8d8982 22%,#e9e6e0 50%,#fbfaf7 70%,#b9b5ae 100%);box-shadow:0 2px 3px #0006,inset 0 -1px 2px #0004;transform:translate(-50%,-50%)}
-.devbrand{position:absolute;left:186px;top:459px;transform:translateX(-50%);color:#e4e4e2;font-size:15.5px;font-weight:400;letter-spacing:-.02em;pointer-events:none;white-space:nowrap}
+.jog .dimple{position:absolute;width:41px;height:41px;border-radius:50%;background:radial-gradient(circle at 42% 38%,#3b3936 0%,#8d8982 22%,#e9e6e0 50%,#fbfaf7 70%,#b9b5ae 100%);box-shadow:0 2px 3px #0006,inset 0 -1px 2px #0004;transform:translate(-50%,-50%)}
+.devbrand{position:absolute;left:184px;top:455px;transform:translateX(-50%);color:#e4e4e2;font-size:15px;font-weight:300;letter-spacing:-.02em;pointer-events:none;white-space:nowrap}
 @media (max-width:420px){.device{zoom:.8}}
 .caption{text-align:center;color:var(--mute);font-size:12.5px;margin:10px 0 0}
 .toast{height:30px;margin-top:10px;text-align:center}
@@ -207,12 +207,13 @@ function iconFor(label){const t=String(label||"").toLowerCase().trim();if(!t)ret
  if(/deselect/.test(t))return svgI("x");for(const[re,n]of ICON_RULES)if(re.test(t))return svgI(n);return ""}
 const svgI=n=>`<svg class="ki" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]}</svg>`;
 function renderDevice(){
- const POS={1:[91,115,-14],2:[153,94,-5],3:[220,94,5],4:[283,115,14],5:[68,197,-28],6:[123,162,-10],7:[186,149,0],8:[251,162,10],9:[308,197,28],10:[36,293],11:[337,296],12:[135,119,22],13:[42.7,121,22],14:[127.6,159,16.6],15:[51.1,166,16.6]};
- const ARC=(n,c)=>{const[t,R,h]=POS[n],rad=d=>d*Math.PI/180,cx=182+R*Math.cos(rad(t)),cy=302+R*Math.sin(rad(t)),W=110,H=80,pt=a=>[(182+R*Math.cos(rad(a))-cx+W/2).toFixed(1),(302+R*Math.sin(rad(a))-cy+H/2).toFixed(1)],[a1,a2]=[pt(t-h),pt(t+h)],d=`M${a1}A${R} ${R} 0 0 1 ${a2}`;
+ const POS={1:[91,115,-14],2:[153,94,-5],3:[220,94,5],4:[283,115,14],5:[60,197,-28],6:[123,162,-10],7:[186,149,0],8:[251,162,10],9:[308,197,28],10:[46,293,-3],11:[338,296,3],12:[64,363,130,413],13:[299,363,235,413],14:[48,405,120,452],15:[322,405,253,454]};
+ const ARC=n=>{let[x1,y1,x2,y2]=POS[n];const T=12,dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L;x1+=ux*T;y1+=uy*T;x2-=ux*T;y2-=uy*T;
+  const cx=(x1+x2)/2,cy=(y1+y2)/2,ox=cx-182,oy=cy-302,ol=Math.hypot(ox,oy),qx=cx+ox/ol*5,qy=cy+oy/ol*5,W=130,H=100,f=(x,y)=>`${(x-cx+W/2).toFixed(1)},${(y-cy+H/2).toFixed(1)}`,d=`M${f(x1,y1)}Q${f(qx,qy)} ${f(x2,y2)}`;
   return [cx,cy,`<svg class="arcs" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true"><path class="rim" d="${d}"/><path class="cap" d="${d}"/><path class="shine" d="${d}"/></svg>`]};
  const k=n=>{const sh=isShift(n),arc=n>=12,[x,y,r=0]=arc?[...ARC(n)]:POS[n],c=n==10||n==11?" side":n>=12?" arcbar":"";return `<button class="k${c}${sh?" shiftkey":""}" id="d${n}" data-s="b${n}" title="${esc(`Button ${n}`+((sh?"Shift":L(n))?` · ${sh?"Shift (hold)":L(n)}`:""))}" aria-label="${esc(`Button ${n}: ${sh?"Shift":L(n)||"not set"}`)}" style="left:${x}px;top:${y}px;--r:${arc?0:r}deg">${arc?ARC(n)[2]:""}${iconFor(sh?"shift":L(n))}</button>`};
- const body=`<svg viewBox="0 0 380 700" width="380" height="700" aria-hidden="true"><defs><radialGradient id="bodyg" cx="50%" cy="25%" r="80%"><stop offset="0" stop-color="#3f3f42"/><stop offset=".55" stop-color="#2c2c2e"/><stop offset="1" stop-color="#1b1b1c"/></radialGradient><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" result="n"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 .07"/></feComponentTransfer><feComposite in2="SourceGraphic" operator="in"/></filter></defs><path id="bodyp" d="M190 15C318 15 381 105 381 230C381 330 362 380 345 440C334 480 333 520 330 580C326 650 280 700 190 700C100 700 58 650 52 580C48 520 47 480 36 440C19 380 0 330 0 230C0 105 62 15 190 15Z" fill="url(#bodyg)"/><use href="#bodyp" filter="url(#grain)"/><use href="#bodyp" fill="none" stroke="#0a0a0a" stroke-width="2"/><path d="M190 17C316 17 378 106 378 230" fill="none" stroke="#ffffff1f" stroke-width="2"/></svg>`;
- const dim=[[26,36],[72,36],[48.5,75.5]].map(([x,y])=>`<span class="dimple" style="left:${x}%;top:${y}%"></span>`).join("");
+ const body=`<svg viewBox="0 0 380 700" width="380" height="700" aria-hidden="true"><defs><radialGradient id="bodyg" cx="50%" cy="25%" r="80%"><stop offset="0" stop-color="#3f3f42"/><stop offset=".55" stop-color="#2c2c2e"/><stop offset="1" stop-color="#1b1b1c"/></radialGradient><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" result="n"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 .07"/></feComponentTransfer><feComposite in2="SourceGraphic" operator="in"/></filter></defs><path id="bodyp" d="M190 15C318 15 381 105 381 230C381 330 362 380 345 440C334 480 333 520 330 580C326 650 280 700 190 700C100 700 58 650 52 580C48 520 47 480 36 440C19 380 0 330 0 230C0 105 62 15 190 15Z" fill="url(#bodyg)"/><use href="#bodyp" filter="url(#grain)"/><use href="#bodyp" fill="none" stroke="#0a0a0a" stroke-width="2"/><path d="M190 17C316 17 378 106 378 230" fill="none" stroke="#ffffff1f" stroke-width="2"/><g fill="#0c0c0d" stroke="#ffffff14" stroke-width=".6"><circle cx="79" cy="156" r="2.2"/><circle cx="186" cy="119" r="2.2"/><circle cx="294" cy="158" r="2.2"/></g></svg>`;
+ const dim=[[30.3,35.6],[72.7,35.6],[48.5,72.7]].map(([x,y])=>`<span class="dimple" style="left:${x}%;top:${y}%"></span>`).join("");
  $("device").innerHTML=body+[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15].map(k).join("")+`<div class="ring" data-s="sl" title="Shuttle ring"><span class="ind" id="ind"></span><span class="jogwrap" id="jogw"><div class="jog" data-s="jl" title="Jog wheel">${dim}</div></span></div><span class="devbrand">ShuttlePRO v2</span>`;
  $("device").querySelectorAll("[data-s]").forEach(e=>e.onclick=ev=>{ev.stopPropagation();select(e.dataset.s,true)})}
 
